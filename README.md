@@ -57,7 +57,7 @@ cmsRun dtDpgNtuples_phase2_cfg.py nEvents=10000
 > See a few more details in `test/README.md`.
 >
 > ### Shower emulator versions:
-> Version history and the release <-> version map of the DT shower emulator: *(link to the changelog: TODO)*
+> Version history and the release <-> version map of the DT shower emulator: see [INTREPID-hep/DTNtuples#4](https://github.com/INTREPID-hep/DTNtuples/issues/4).
 
 ### Analysis:
 ```
