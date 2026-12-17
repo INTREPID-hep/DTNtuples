@@ -28,31 +28,36 @@ cmsRun dtDpgNtuples_phase2_cfg.py nEvents=10000
 ```
 
 > [!NOTE]
-> *Update to Ntuples with shower algorithm emulation: 14/07/26*
+> *Update to Ntuples with shower algorithm emulation: 17/12/26*
 > ### Installation:
+> The ntuples need the DT shower emulator **v1.2**. Pick the recipe for your release cycle
+> (tested with CMSSW_15_1_2, CMSSW_16_1_4 and CMSSW_17_0_0):
 > ```bash
-> cmsrel CMSSW_15_1_0_pre6
-> cd CMSSW_15_1_0_pre6/src
+> cmsrel CMSSW_17_0_0   # or any 15_1_X / 16_1_X / 17_0_X release
+> cd CMSSW_17_0_0/src
 > cmsenv
 > git cms-init
-> # To be updated with the showers producer
+> # Shower emulator v1.2:
+> #  - 17_0_X >= 17_0_0_pre7: already included in the release, just add the package
 > git cms-addpkg L1Trigger/DTTriggerPhase2
-> git cms-addpkg DataFormats/L1DTTrackFinder
+> #  - 15_1_X, 16_1_X or 17_0_X < pre7: merge the backport instead (<cycle> = 15_1_X, 16_1_X or 17_0_X)
+> # git cms-merge-topic DanielEstrada971102:dt_showers-v1.2_<cycle>
 > git clone git@github.com:dtp2-tpg-am/L1Trigger-DTTriggerPhase2.git L1Trigger/DTTriggerPhase2/data -b newluts
-> git remote add destrada git@github.com:DanielEstrada971102/cmssw.git
-> git checkout destrada/showers_cmssw_15X_ShowerProdv1p2
 > # Now install the code to produce ntuples
-> git clone git@github.com:INTREPID-hep/DTNtuples.git -b shower_ntuples
-> 
+> git clone https://github.com/INTREPID-hep/DTNtuples.git DTDPGAnalysis/DTNtuples -b shower_ntuples
+>
 > scram b -j 8
 > ```
-> 
+>
 > ### Ntuple production:
 > ```
 > cd DTDPGAnalysis/DTNtuples/test/
 > cmsRun dtDpgNtuples_phase2_wshowers_cfg.py nEvents=1000
 > ```
 > See a few more details in `test/README.md`.
+>
+> ### Shower emulator versions:
+> Version history and the release <-> version map of the DT shower emulator: *(link to the changelog: TODO)*
 
 ### Analysis:
 ```
