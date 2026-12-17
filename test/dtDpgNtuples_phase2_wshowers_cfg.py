@@ -206,8 +206,8 @@ process.TFileService = cms.Service('TFileService',
 process.load('SimGeneral.MixingModule.mixNoPU_cfi')
 process.load('Configuration.StandardSequences.Services_cff')
 process.load("Configuration.StandardSequences.MagneticField_cff")
-process.load('Configuration.Geometry.GeometryExtendedRun4D103Reco_cff')
-process.load('Configuration.Geometry.GeometryExtendedRun4D103_cff')
+process.load('Configuration.Geometry.GeometryExtendedRun4D104Reco_cff')
+process.load('Configuration.Geometry.GeometryExtendedRun4D104_cff')
 
 # process.DTGeometryESModule.applyAlignment = False
 # process.DTGeometryESModule.fromDDD = False
@@ -232,7 +232,9 @@ process.dtTriggerPhase2AmPrimitiveDigis = process.dtTriggerPhase2PrimitiveDigis.
 process.dtTriggerPhase2AmPrimitiveDigis.useRPC = options.useRPC
 process.dtTriggerPhase2AmPrimitiveDigis.debug = options.debug # debug mode
 process.dtTriggerPhase2AmPrimitiveDigis.df_extended = options.useExtDF # Use extended data format
-process.dtTriggerPhase2AmPrimitiveDigis.unhardcoded_sectorgt12 = options.unhardcodeAMSector # Do not hardcode AM sector to 4-10
+# unhardcoded_sectorgt12 only exists in the dt_showers dev branch of the emulator
+if hasattr(process.dtTriggerPhase2AmPrimitiveDigis, "unhardcoded_sectorgt12"):
+    process.dtTriggerPhase2AmPrimitiveDigis.unhardcoded_sectorgt12 = options.unhardcodeAMSector # Do not hardcode AM sector to 4-10
 #process.dtTriggerPhase2AmPrimitiveDigis.showersTag = "dtTriggerPhase2ShowerV1"
 #process.dtTriggerPhase2AmPrimitiveDigis.useShowers = False
 
